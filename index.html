@@ -1,15 +1,208 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><meta name="description" content="Studio 8-Bit — Tio Adriano"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Studio 8-Bit | Tio Adriano</title>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Studio 8-Bit | Tio Adriano</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#34415d;--txt:#f2f5ff;--muted:#aab5cc;--cyan:#62e6df;--pink:#ff77bd}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#111a2d 60%,#17132b);color:var(--txt);font:16px system-ui,sans-serif}header{padding:20px 16px;border-bottom:1px solid var(--line);background:#0b1020}h1{font-size:21px;margin:0}header p{margin:3px 0;color:var(--muted);font-size:13px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;display:grid;place-items:center;border:3px solid var(--cyan);font-size:22px;background:#172b3b}main{max-width:760px;margin:auto;padding:18px 14px 40px}.hero{padding:14px 4px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.hero h2{font-size:27px;line-height:1.15;margin:8px 0}.hero p,.note{color:var(--muted);line-height:1.5}.card{background:linear-gradient(160deg,var(--panel),#11192a);border:1px solid var(--line);border-radius:16px;padding:17px;margin:14px 0}.card h3{margin:0 0 14px;font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}label{display:block;color:#dce4f7;font-size:13px;font-weight:650;margin-bottom:7px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0d1526;color:var(--txt);padding:12px;font:inherit}textarea{min-height:84px;resize:vertical}.choice{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;margin:12px 0}.choice input{width:auto;accent-color:var(--cyan)}button{border:0;border-radius:11px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer}.primary{width:100%;background:var(--cyan);color:#07141b;box-shadow:0 4px 0 #269d9b}.secondary{background:#1d2942;color:var(--txt);border:1px solid var(--line);margin:5px 5px 5px 0}.note{font-size:12px}.status{display:none;padding:10px;border-radius:9px;background:#102d32;color:#9ef5e8;font-size:13px;margin-top:12px}.output{display:none}.output textarea{min-height:170px;margin:7px 0 10px}.pill{display:inline-block;border:1px solid #53617b;border-radius:30px;padding:5px 9px;color:var(--cyan);font-size:11px;margin:3px 4px 3px 0}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}@media(max-width:520px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero h2{font-size:24px}}
-</style></head><body>
-<header><div class="brand"><div class="logo">8<span style="color:var(--pink)">B</span></div><div><h1>STUDIO 8-BIT</h1><p>por Tio Adriano · Portal Geek</p></div></div></header>
-<main><section class="hero"><div class="eyebrow">PIXEL ART · EDUCAÇÃO · CULTURA POP</div><h2>Transforme um tema em um projeto de vídeo.</h2><p>Defina o assunto, a duração e o formato. O estúdio prepara roteiro, prompts, texto de narração e conteúdo para publicação.</p></section>
-<section class="card"><h3>01 — Configurar vídeo</h3><div class="grid"><div class="full"><label for="topic">Tema do vídeo</label><input id="topic" maxlength="180" placeholder="Ex.: Como funciona o coração humano"></div><div><label for="category">Categoria</label><select id="category"><option>Ciência e tecnologia</option><option>Automóveis e mecânica</option><option>Corpo humano</option><option>História</option><option>Natureza e animais</option><option>Dinheiro e sistemas</option><option>Games e cultura pop</option><option>Bíblia</option><option>Outro</option></select></div><div><label for="duration">Duração</label><select id="duration"></select></div><div><label for="ratio">Formato</label><select id="ratio"><option value="9:16">9:16 — Vertical</option><option value="16:9">16:9 — Horizontal</option><option value="1:1">1:1 — Quadrado</option></select></div><div><label for="voice">Narração</label><select id="voice"><option value="natural">Preparar texto para voz natural</option><option value="none">Sem narração — texto externo</option></select></div><div class="full"><label for="notes">Detalhes adicionais (opcional)</label><textarea id="notes" placeholder="Público, abordagem, versículo bíblico ou informação que deseja incluir..."></textarea></div></div><label class="choice"><input id="facts" type="checkbox" checked> Incluir pesquisa e verificação de fatos</label><label class="choice"><input id="subs" type="checkbox" checked> Preparar legendas por cena</label><button class="primary" id="generate">GERAR PROJETO 8-BIT</button><div class="status" id="status"></div><p class="note">Versão inicial: prepara roteiro, prompts e textos. A geração real de imagens, vídeos, áudio e montagem MP4 exige conectar serviços de IA e um servidor seguro.</p></section>
-<section class="card output" id="output"><h3>02 — Seu projeto</h3><div id="tags"></div><label for="script">Roteiro, narração e prompts de produção</label><textarea id="script" readonly></textarea><button class="secondary" onclick="copyField('script')">Copiar roteiro completo</button><label for="social">Título, descrição e hashtags</label><textarea id="social" readonly></textarea><button class="secondary" onclick="copyField('social')">Copiar publicação</button><button class="secondary" id="download">Baixar projeto .txt</button></section>
-<footer>STUDIO 8-BIT · TIO ADRIANO<br>Versão inicial instalável como aplicativo web</footer></main>
+*{box-sizing:border-box}
+body{margin:0;background:#111827;color:#f9fafb;font-family:Arial,sans-serif;padding:18px}
+main{max-width:760px;margin:auto}
+h1{color:#facc15;text-align:center}
+p{color:#cbd5e1}
+.panel{background:#1f2937;padding:16px;border-radius:12px;margin:14px 0}
+label{display:block;margin:12px 0 6px}
+input,select,textarea,button{width:100%;padding:12px;border-radius:8px;border:0;font-size:16px}
+input,select,textarea{background:#374151;color:white}
+button{background:#facc15;color:#111827;font-weight:bold;margin-top:10px;cursor:pointer}
+button.secondary{background:#475569;color:white}
+canvas{width:100%;background:#000;border:3px solid #facc15;image-rendering:pixelated}
+#script{min-height:180px}
+.small{font-size:13px;color:#94a3b8}
+</style>
+</head>
+<body>
+<main>
+<h1>STUDIO 8-BIT</h1>
+<p style="text-align:center">Criador de vídeos educativos • Tio Adriano</p>
+
+<section class="panel">
+<label>Tema do vídeo</label>
+<input id="topic" placeholder="Ex.: A história de Davi e Golias">
+
+<label>Categoria</label>
+<select id="category">
+<option>Geral</option>
+<option>Bíblia</option>
+<option>História</option>
+<option>Ciência</option>
+<option>Tecnologia</option>
+<option>Curiosidades</option>
+<option>Educação</option>
+</select>
+
+<label>Duração</label>
+<select id="duration">
+<option value="10">10 segundos</option>
+<option value="30">30 segundos</option>
+<option value="60">1 minuto</option>
+<option value="90">1 minuto e 30 segundos</option>
+<option value="120">2 minutos</option>
+<option value="180">3 minutos</option>
+</select>
+
+<label>Formato</label>
+<select id="format">
+<option value="9:16">Vertical 9:16</option>
+<option value="16:9">Horizontal 16:9</option>
+<option value="1:1">Quadrado 1:1</option>
+</select>
+
+<label>Narração</label>
+<select id="voice">
+<option value="yes">Com leitura de voz</option>
+<option value="no">Somente texto</option>
+</select>
+
+<button onclick="generate()">GERAR ROTEIRO</button>
+</section>
+
+<section class="panel">
+<h3>Pré-visualização 8-Bit</h3>
+<canvas id="screen" width="360" height="640"></canvas>
+<button onclick="play()">▶ REPRODUZIR ANIMAÇÃO</button>
+<button onclick="record()">GRAVAR VÍDEO WEBM</button>
+<p id="status" class="small">Gere um roteiro para começar.</p>
+</section>
+
+<section class="panel">
+<h3>Roteiro</h3>
+<textarea id="script" placeholder="O roteiro aparecerá aqui..."></textarea>
+<button onclick="speak()">🔊 OUVIR NARRAÇÃO</button>
+<button class="secondary" onclick="copyText()">COPIAR ROTEIRO</button>
+</section>
+
+<section class="panel">
+<h3>Publicação nas redes sociais</h3>
+<textarea id="social" placeholder="Título, descrição e hashtags..."></textarea>
+<button class="secondary" onclick="copySocial()">COPIAR TEXTO</button>
+</section>
+
+<p class="small">Studio 8-Bit gratuito. A gravação é exportada em WebM. A voz é reproduzida separadamente pelo telemóvel e não é incorporada no vídeo.</p>
+</main>
+
 <script>
-const duration=document.getElementById('duration');for(let n=10;n<=180;n+=10){let o=document.createElement('option');o.value=n;o.textContent=n===60?'1 minuto':n===120?'2 minutos':n===180?'3 minutos':`${n} segundos`;duration.append(o)}
-function makeProject(){let topic=document.getElementById('topic').value.trim();if(!topic){alert('Digite o tema do vídeo.');return}let cat=document.getElementById('category').value,secs=+duration.value,ratio=document.getElementById('ratio').value,voice=document.getElementById('voice').value,notes=document.getElementById('notes').value.trim(),count=secs/10,scenes=[];for(let i=1;i<=count;i++){let a=(i-1)*10,b=i*10,phase=i===1?'GANCHO':i===count?'REVELAÇÃO / CONCLUSÃO':'EXPLICAÇÃO';scenes.push(`CENA ${i} — ${a}s a ${b}s (${phase})\n${i===1?'PROMPT DE IMAGEM INICIAL:\n':'CONTINUIDADE: iniciar no quadro final da cena anterior; preservar personagens, objetos, paleta e densidade dos pixels.\n'}PROMPT DE VÍDEO (10 segundos): animação educativa em pixel art 8-bit sobre "${topic}". ${i===1?'Abrir com pergunta visual forte e apresentar imediatamente o assunto.':i===count?'Entregar a resposta visual e concluir com uma imagem memorável.':'Explicar o funcionamento em etapas com setas, destaques e movimento coerente.'} Pixels quadrados visíveis, paleta limitada, composição legível, estilo consistente de videojogo retrô, sem 3D realista nem fotorealismo. Formato ${ratio}.\nNARRAÇÃO/TEXTO: fala curta em português brasileiro, adequada a 10 segundos e factualmente correta.`)}let mode=voice==='none'?'SEM NARRAÇÃO: não gerar voz; entregar somente o texto separado para gravação externa.':'VOZ: preparar texto para voz natural em português brasileiro, com dicção clara e ritmo humano. O áudio real será habilitado após conexão com um provedor de voz.';let project=`STUDIO 8-BIT — PROJETO\nTEMA: ${topic}\nCATEGORIA: ${cat}\nDURAÇÃO: ${secs}s (${count} cenas de 10s)\nFORMATO: ${ratio}\nIDIOMA: português brasileiro\n\nCONCEITO\nVídeo educativo em pixel art 8-bit. Estrutura: gancho, explicação e conclusão.\n\nPESQUISA E FATOS\nPesquisar em fontes institucionais, científicas ou oficiais; verificar datas, medidas e mecanismos. Não inventar fatos; indicar fontes e distinguir simplificações de certezas.\n${notes?'ORIENTAÇÕES: '+notes+'\n':''}\n${mode}\n\n${scenes.join('\n\n')}\n\nSOM\nEfeitos sonoros discretos e relevantes. Sem música de fundo, salvo pedido explícito.\n${document.getElementById('subs').checked?'LEGENDAS: preparar texto curto por cena, em português brasileiro.':''}\n\nCONTROLE DE QUALIDADE\nConfirmar duração, número de cenas, continuidade visual, português brasileiro e precisão factual. Apenas a primeira cena recebe prompt de imagem; as seguintes continuam do quadro final anterior.`;let social=`YOUTUBE\nTítulo: ${topic} em 8-Bit: Entenda de Forma Simples!\nDescrição: Você sabe ${topic.toLowerCase()}? Neste vídeo, explicamos o assunto em uma animação educativa no estilo 8-bit, com linguagem simples e visual retrô. Inscreva-se no canal Tio Adriano para mais conteúdos.\n\nTIKTOK / REELS / SHORTS\n${topic} explicado em pixel art 8-bit! Aprenda algo novo em poucos minutos.\n\nHASHTAGS\n#TioAdriano #8Bit #PixelArt #Curiosidades #Aprenda #Educação ${cat==='Bíblia'?'#Bíblia #EstudoBíblico':''}`;document.getElementById('script').value=project;document.getElementById('social').value=social;document.getElementById('tags').innerHTML=`<span class="pill">${secs}s</span><span class="pill">${count} cenas</span><span class="pill">${ratio}</span><span class="pill">${cat}</span><span class="pill">${voice==='none'?'Sem voz':'Texto para voz'}</span>`;document.getElementById('output').style.display='block';let st=document.getElementById('status');st.style.display='block';st.textContent='Projeto preparado. Imagens, vídeos, áudio e exportação MP4 ainda dependem da integração dos serviços de IA.';document.getElementById('output').scrollIntoView({behavior:'smooth'});window.currentProject=project+'\n\n'+social}
-document.getElementById('generate').addEventListener('click',makeProject);function copyField(id){let e=document.getElementById(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value).then(()=>alert('Texto copiado.')).catch(()=>alert('Selecione e copie o texto.'));else alert('Selecione e copie o texto.')}document.getElementById('download').addEventListener('click',()=>{let blob=new Blob([window.currentProject||''],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='projeto-studio-8bit.txt';a.click();URL.revokeObjectURL(a.href)});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
-</script></body></html>
+const canvas=document.getElementById("screen");
+const ctx=canvas.getContext("2d");
+let timer=null, recorder=null, chunks=[];
+
+function resizeCanvas(){
+ const f=document.getElementById("format").value;
+ if(f==="16:9"){canvas.width=640;canvas.height=360}
+ else if(f==="1:1"){canvas.width=480;canvas.height=480}
+ else{canvas.width=360;canvas.height=640}
+ draw(0);
+}
+function draw(frame){
+ const w=canvas.width,h=canvas.height;
+ ctx.fillStyle="#101b38";ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="#172b50";
+ for(let i=0;i<30;i++){
+  let x=(i*83)%w,y=(i*47)%h;
+  ctx.fillRect(x,y,4,4);
+ }
+ ctx.fillStyle="#facc15";ctx.fillRect(w*.72,h*.12,35,35);
+ ctx.fillStyle="#243d30";ctx.fillRect(0,h*.72,w,h*.28);
+ ctx.fillStyle="#36734c";ctx.fillRect(0,h*.72,w,12);
+ let x=w*.5+Math.sin(frame/12)*w*.22;
+ ctx.fillStyle="#e8b17a";ctx.fillRect(x-13,h*.48,26,26);
+ ctx.fillStyle="#2563eb";ctx.fillRect(x-17,h*.54,34,40);
+ ctx.fillStyle="#e8b17a";ctx.fillRect(x-23,h*.57,8,24);
+ ctx.fillRect(x+15,h*.57,8,24);
+ ctx.fillStyle="#111827";ctx.fillRect(x-14,h*.64,12,30);
+ ctx.fillRect(x+3,h*.64,12,30);
+ ctx.fillStyle="#facc15";ctx.font=`bold ${Math.max(14,w*.045)}px monospace`;
+ ctx.textAlign="center";
+ ctx.fillText("STUDIO 8-BIT",w/2,h*.12);
+ ctx.fillStyle="white";ctx.font=`${Math.max(12,w*.035)}px monospace`;
+ ctx.fillText("TIO ADRIANO",w/2,h*.2);
+}
+let frame=0;
+function play(){
+ clearInterval(timer);frame=0;
+ timer=setInterval(()=>{draw(frame++);},100);
+ document.getElementById("status").textContent="Animação em reprodução.";
+}
+function generate(){
+ const topic=document.getElementById("topic").value.trim();
+ const category=document.getElementById("category").value;
+ const duration=Number(document.getElementById("duration").value);
+ if(!topic){alert("Escreva o tema do vídeo.");return}
+ const scenes=Math.max(1,Math.ceil(duration/10));
+ let text=`TÍTULO: ${topic}\nCATEGORIA: ${category}\nDURAÇÃO: ${duration} segundos\n\n`;
+ for(let i=1;i<=scenes;i++){
+  text+=`CENA ${i}\n`;
+  if(category==="Bíblia"){
+   text+=`Apresente uma parte da história bíblica "${topic}". Use linguagem simples e respeite o relato bíblico. Não invente falas, acontecimentos ou detalhes que não estejam fundamentados no texto bíblico. Verifique a passagem antes de publicar.\n\n`;
+  }else{
+   text+=`Apresente uma parte do tema "${topic}" de forma educativa, clara e interessante. Verifique os factos antes de publicar.\n\n`;
+  }
+ }
+ document.getElementById("script").value=text;
+ document.getElementById("social").value=
+ `${topic}\n\nConheça esta história no estilo 8-Bit!\n\n#TioAdriano #Studio8Bit #Educação #PixelArt`;
+ resizeCanvas();
+ document.getElementById("status").textContent="Roteiro criado. A animação é ilustrativa.";
+}
+function speak(){
+ const text=document.getElementById("script").value;
+ if(!text){alert("Gere primeiro um roteiro.");return}
+ if(!("speechSynthesis" in window)){alert("Leitura de voz não disponível neste navegador.");return}
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang="pt-BR";msg.rate=0.95;
+ speechSynthesis.speak(msg);
+}
+function copyText(){
+ navigator.clipboard.writeText(document.getElementById("script").value)
+ .then(()=>alert("Roteiro copiado."));
+}
+function copySocial(){
+ navigator.clipboard.writeText(document.getElementById("social").value)
+ .then(()=>alert("Texto copiado."));
+}
+function record(){
+ if(!canvas.captureStream||!window.MediaRecorder){
+  alert("O navegador não suporta gravação de vídeo.");return;
+ }
+ clearInterval(timer);
+ chunks=[];
+ const stream=canvas.captureStream(10);
+ let mime="video/webm";
+ if(!MediaRecorder.isTypeSupported(mime)){
+  alert("Gravação WebM não suportada neste navegador.");return;
+ }
+ recorder=new MediaRecorder(stream,{mimeType:mime});
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{
+  const blob=new Blob(chunks,{type:mime});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="studio-8bit-video.webm";a.click();
+  URL.revokeObjectURL(url);
+  document.getElementById("status").textContent="Vídeo WebM criado.";
+ };
+ recorder.start();
+ let count=0;
+ timer=setInterval(()=>{
+  draw(count++);
+  if(count>=100){clearInterval(timer);recorder.stop();stream.getTracks().forEach(t=>t.stop())}
+ },100);
+ document.getElementById("status").textContent="Gravando 10 segundos...";
+}
+resizeCanvas();
+</script>
+</body>
+</html>

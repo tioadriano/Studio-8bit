@@ -5,32 +5,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
-<title>Studio 8-Bit | Tio Adriano</title>
+<title>Studio 8-Bit 3.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#111827;color:#f9fafb;font-family:Arial,sans-serif;padding:18px}
+body{margin:0;padding:16px;background:#111827;color:#fff;font-family:Arial}
 main{max-width:760px;margin:auto}
-h1{color:#facc15;text-align:center}
-p{color:#cbd5e1}
-.panel{background:#1f2937;padding:16px;border-radius:12px;margin:14px 0}
+h1{text-align:center;color:#facc15}
+.panel{background:#1f2937;padding:15px;border-radius:12px;margin:14px 0}
 label{display:block;margin:12px 0 6px}
-input,select,textarea,button{width:100%;padding:12px;border-radius:8px;border:0;font-size:16px}
+input,select,textarea,button{width:100%;padding:12px;border:0;border-radius:8px;font-size:16px}
 input,select,textarea{background:#374151;color:white}
-button{background:#facc15;color:#111827;font-weight:bold;margin-top:10px;cursor:pointer}
-button.secondary{background:#475569;color:white}
+button{background:#facc15;color:#111827;font-weight:bold;margin-top:10px}
+.secondary{background:#475569;color:white}
 canvas{width:100%;background:#000;border:3px solid #facc15;image-rendering:pixelated}
-#script{min-height:180px}
-.small{font-size:13px;color:#94a3b8}
+textarea{min-height:180px}
+.small{font-size:13px;color:#cbd5e1}
 </style>
 </head>
 <body>
 <main>
-<h1>STUDIO 8-BIT</h1>
-<p style="text-align:center">Criador de vídeos educativos • Tio Adriano</p>
+<h1>STUDIO 8-BIT 3.0</h1>
+<p style="text-align:center">Criador de histórias em pixel art | Tio Adriano</p>
 
 <section class="panel">
 <label>Tema do vídeo</label>
-<input id="topic" placeholder="Ex.: A história de Davi e Golias">
+<input id="topic" placeholder="Ex.: Davi e Golias">
 
 <label>Categoria</label>
 <select id="category">
@@ -66,37 +65,86 @@ canvas{width:100%;background:#000;border:3px solid #facc15;image-rendering:pixel
 <option value="no">Somente texto</option>
 </select>
 
-<button onclick="generate()">GERAR ROTEIRO</button>
+<button onclick="generate()">CRIAR HISTÓRIA</button>
 </section>
 
 <section class="panel">
-<h3>Pré-visualização 8-Bit</h3>
+<h3>Pré-visualização das cenas</h3>
 <canvas id="screen" width="360" height="640"></canvas>
-<button onclick="play()">▶ REPRODUZIR ANIMAÇÃO</button>
+<p id="sceneInfo" class="small">Aguardando uma história.</p>
+<button onclick="play()">▶ REPRODUZIR CENAS</button>
 <button onclick="record()">GRAVAR VÍDEO WEBM</button>
-<p id="status" class="small">Gere um roteiro para começar.</p>
+<p id="status" class="small">Gere uma história para começar.</p>
 </section>
 
 <section class="panel">
-<h3>Roteiro</h3>
+<h3>Roteiro e cenas</h3>
 <textarea id="script" placeholder="O roteiro aparecerá aqui..."></textarea>
-<button onclick="speak()">🔊 OUVIR NARRAÇÃO</button>
-<button class="secondary" onclick="copyText()">COPIAR ROTEIRO</button>
+<button onclick="speak()">OUVIR NARRAÇÃO</button>
+<button class="secondary" onclick="copyScript()">COPIAR ROTEIRO</button>
 </section>
 
 <section class="panel">
-<h3>Publicação nas redes sociais</h3>
+<h3>Texto para publicação</h3>
 <textarea id="social" placeholder="Título, descrição e hashtags..."></textarea>
-<button class="secondary" onclick="copySocial()">COPIAR TEXTO</button>
+<button class="secondary" onclick="copySocial()">COPIAR PUBLICAÇÃO</button>
 </section>
 
-<p class="small">Studio 8-Bit gratuito. A gravação é exportada em WebM. A voz é reproduzida separadamente pelo telemóvel e não é incorporada no vídeo.</p>
+<p class="small">Versão gratuita. As ilustrações são geradas por código, não por inteligência artificial. A voz é reproduzida separadamente e não é incorporada ao vídeo. Exportação em WebM.</p>
 </main>
 
 <script>
 const canvas=document.getElementById("screen");
 const ctx=canvas.getContext("2d");
-let timer=null, recorder=null, chunks=[];
+let scenes=[];
+let timer=null;
+let frame=0;
+let currentScene=0;
+let recorder=null;
+let chunks=[];
+
+const stories=[
+{
+keys:["davi","golias"],
+name:"Davi e Golias",
+scenes:[
+["O povo de Israel","Um jovem pastor observa o vale.", "vale"],
+["O gigante aparece","Golias desafia o povo de Israel.", "gigante"],
+["Davi decide enfrentar","Davi confia em Deus e segue adiante.", "davi"],
+["O confronto","Davi enfrenta o gigante.", "batalha"],
+["A vitória","A história termina com a vitória de Davi.", "vitoria"]
+]},
+{
+keys:["noe","noé","arca","diluvio","dilúvio"],
+name:"A Arca de Noé",
+scenes:[
+["A missão de Noé","Noé recebe a orientação de construir uma arca.","campo"],
+["A construção","A arca é preparada.","arca"],
+["Os animais","Os animais entram na arca.","animais"],
+["A chuva","A chuva cobre a terra.","chuva"],
+["A promessa","A arca encontra um novo começo.","arco"]
+]},
+{
+keys:["moises","moisés","mar vermelho","egito"],
+name:"Moisés",
+scenes:[
+["O chamado","Moisés recebe sua missão.","deserto"],
+["A saída do Egito","O povo inicia a jornada.","egito"],
+["O mar","O povo chega diante do mar.","mar"],
+["A travessia","O povo atravessa em segurança.","travessia"],
+["A jornada","A caminhada continua.","deserto"]
+]},
+{
+keys:["jesus","cristo","nascimento de jesus","natal"],
+name:"História de Jesus",
+scenes:[
+["O nascimento","A história começa em Belém.","estrela"],
+["Os ensinamentos","Jesus ensina às pessoas.","multidao"],
+["As parábolas","Uma mensagem é transmitida.","campo"],
+["A esperança","Uma mensagem de fé e esperança.","luz"],
+["A mensagem","Recordamos os ensinamentos de Jesus.","luz"]
+]}
+];
 
 function resizeCanvas(){
  const f=document.getElementById("format").value;
@@ -105,84 +153,220 @@ function resizeCanvas(){
  else{canvas.width=360;canvas.height=640}
  draw(0);
 }
-function draw(frame){
- const w=canvas.width,h=canvas.height;
- ctx.fillStyle="#101b38";ctx.fillRect(0,0,w,h);
- ctx.fillStyle="#172b50";
- for(let i=0;i<30;i++){
-  let x=(i*83)%w,y=(i*47)%h;
-  ctx.fillRect(x,y,4,4);
- }
- ctx.fillStyle="#facc15";ctx.fillRect(w*.72,h*.12,35,35);
- ctx.fillStyle="#243d30";ctx.fillRect(0,h*.72,w,h*.28);
- ctx.fillStyle="#36734c";ctx.fillRect(0,h*.72,w,12);
- let x=w*.5+Math.sin(frame/12)*w*.22;
- ctx.fillStyle="#e8b17a";ctx.fillRect(x-13,h*.48,26,26);
- ctx.fillStyle="#2563eb";ctx.fillRect(x-17,h*.54,34,40);
- ctx.fillStyle="#e8b17a";ctx.fillRect(x-23,h*.57,8,24);
- ctx.fillRect(x+15,h*.57,8,24);
- ctx.fillStyle="#111827";ctx.fillRect(x-14,h*.64,12,30);
- ctx.fillRect(x+3,h*.64,12,30);
- ctx.fillStyle="#facc15";ctx.font=`bold ${Math.max(14,w*.045)}px monospace`;
- ctx.textAlign="center";
- ctx.fillText("STUDIO 8-BIT",w/2,h*.12);
- ctx.fillStyle="white";ctx.font=`${Math.max(12,w*.035)}px monospace`;
- ctx.fillText("TIO ADRIANO",w/2,h*.2);
+
+function findStory(topic){
+ const t=topic.toLowerCase();
+ return stories.find(s=>s.keys.some(k=>t.includes(k)));
 }
-let frame=0;
-function play(){
- clearInterval(timer);frame=0;
- timer=setInterval(()=>{draw(frame++);},100);
- document.getElementById("status").textContent="Animação em reprodução.";
-}
+
 function generate(){
  const topic=document.getElementById("topic").value.trim();
  const category=document.getElementById("category").value;
- const duration=Number(document.getElementById("duration").value);
- if(!topic){alert("Escreva o tema do vídeo.");return}
- const scenes=Math.max(1,Math.ceil(duration/10));
- let text=`TÍTULO: ${topic}\nCATEGORIA: ${category}\nDURAÇÃO: ${duration} segundos\n\n`;
- for(let i=1;i<=scenes;i++){
-  text+=`CENA ${i}\n`;
-  if(category==="Bíblia"){
-   text+=`Apresente uma parte da história bíblica "${topic}". Use linguagem simples e respeite o relato bíblico. Não invente falas, acontecimentos ou detalhes que não estejam fundamentados no texto bíblico. Verifique a passagem antes de publicar.\n\n`;
-  }else{
-   text+=`Apresente uma parte do tema "${topic}" de forma educativa, clara e interessante. Verifique os factos antes de publicar.\n\n`;
+ if(!topic){alert("Escreva o tema da história.");return}
+
+ const story=findStory(topic);
+ const templates=story?story.scenes:[
+ ["Introdução","Conheça o tema: "+topic+".","campo"],
+ ["Contexto","Vamos conhecer os principais acontecimentos.","cidade"],
+ ["Desenvolvimento","Observe os detalhes desta história.","campo"],
+ ["Momento importante","Este é um dos pontos principais do tema.","montanha"],
+ ["Conclusão","Relembre o que aprendemos sobre "+topic+".","luz"]
+ ];
+
+ scenes=templates.map((s,i)=>({
+ title:s[0],description:s[1],background:s[2],number:i+1
+ }));
+
+ let output="TÍTULO: "+topic+"\nCATEGORIA: "+category+"\n\n";
+ scenes.forEach(s=>{
+  output+="CENA "+s.number+": "+s.title+"\n";
+  output+=s.description+"\n";
+  output+="Visual: cenário pixel art de "+s.background+".\n\n";
+ });
+
+ if(category==="Bíblia"){
+  output+="\nNOTA DE VERIFICAÇÃO: confira a passagem bíblica correspondente antes de publicar. As descrições visuais são ilustrativas e não devem ser tratadas como detalhes confirmados do texto bíblico.";
+ }
+
+ document.getElementById("script").value=output;
+ document.getElementById("social").value=
+ topic+"\n\nUma história em pixel art no Studio 8-Bit!\n\n#TioAdriano #Studio8Bit #PixelArt #Histórias";
+
+ resizeCanvas();
+ currentScene=0;
+ frame=0;
+ draw(0);
+ document.getElementById("sceneInfo").textContent=
+ scenes.length+" cenas criadas para: "+topic;
+ document.getElementById("status").textContent=
+ story?"Modelo de história encontrado: "+story.name:
+ "Cenas ilustrativas criadas para o tema.";
+}
+
+function background(type,w,h){
+ let sky="#172b50",ground="#315d42";
+ if(type==="deserto"){sky="#d18b50";ground="#a86a35"}
+ if(type==="mar"||type==="travessia"){sky="#254c78";ground="#176c9a"}
+ if(type==="chuva"){sky="#29364c";ground="#315d42"}
+ if(type==="estrela"||type==="luz"){sky="#11152f";ground="#263c39"}
+ if(type==="cidade"||type==="egito"){sky="#b87b4b";ground="#73503b"}
+ ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="#facc15";
+ ctx.fillRect(w*.76,h*.12,24,24);
+ ctx.fillStyle=ground;
+ ctx.fillRect(0,h*.72,w,h*.28);
+ ctx.fillStyle="#47784d";
+ ctx.fillRect(0,h*.72,w,10);
+ for(let i=0;i<8;i++){
+  ctx.fillStyle=ground;
+  ctx.fillRect(i*w/8,h*.64+(i%2)*10,w/8,35);
+ }
+ if(type==="mar"||type==="travessia"){
+  ctx.fillStyle="#2386ad";
+  ctx.fillRect(0,h*.55,w,h*.25);
+  if(type==="travessia"){
+   ctx.fillStyle="#a86a35";
+   ctx.fillRect(w*.38,h*.55,w*.24,h*.25);
+   ctx.fillStyle="#2386ad";
+   ctx.fillRect(w*.25,h*.55,w*.12,h*.25);
+   ctx.fillRect(w*.63,h*.55,w*.12,h*.25);
   }
  }
- document.getElementById("script").value=text;
- document.getElementById("social").value=
- `${topic}\n\nConheça esta história no estilo 8-Bit!\n\n#TioAdriano #Studio8Bit #Educação #PixelArt`;
- resizeCanvas();
- document.getElementById("status").textContent="Roteiro criado. A animação é ilustrativa.";
+ if(type==="arca"){
+  ctx.fillStyle="#794525";
+  ctx.fillRect(w*.2,h*.54,w*.6,h*.17);
+  ctx.fillStyle="#a66b35";
+  ctx.fillRect(w*.28,h*.48,w*.44,h*.07);
+ }
+ if(type==="chuva"){
+  ctx.strokeStyle="#b6d8ff";
+  for(let i=0;i<35;i++){
+   let x=(i*47+frame*3)%w;
+   let y=(i*31+frame*5)%h;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5,y+13);ctx.stroke();
+  }
+ }
+ if(type==="estrela"){
+  ctx.fillStyle="#fff3a6";
+  for(let i=0;i<12;i++)ctx.fillRect((i*71)%w,(i*43)%Math.floor(h*.55),4,4);
+ }
 }
-function speak(){
- const text=document.getElementById("script").value;
- if(!text){alert("Gere primeiro um roteiro.");return}
- if(!("speechSynthesis" in window)){alert("Leitura de voz não disponível neste navegador.");return}
- speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance(text);
- msg.lang="pt-BR";msg.rate=0.95;
- speechSynthesis.speak(msg);
+
+function person(x,y,scale,color,giant=false){
+ const s=scale;
+ ctx.fillStyle="#e9b27b";
+ ctx.fillRect(x-7*s,y-27*s,14*s,14*s);
+ ctx.fillStyle=color;
+ ctx.fillRect(x-10*s,y-13*s,20*s,27*s);
+ ctx.fillStyle="#252525";
+ ctx.fillRect(x-9*s,y+14*s,7*s,16*s);
+ ctx.fillRect(x+2*s,y+14*s,7*s,16*s);
+ ctx.fillStyle="#e9b27b";
+ ctx.fillRect(x-15*s,y-9*s,5*s,18*s);
+ ctx.fillRect(x+10*s,y-9*s,5*s,18*s);
+ if(giant){
+  ctx.fillStyle="#e9b27b";
+  ctx.fillRect(x-12*s,y-33*s,24*s,8*s);
+ }
 }
-function copyText(){
- navigator.clipboard.writeText(document.getElementById("script").value)
- .then(()=>alert("Roteiro copiado."));
+
+function draw(n){
+ const w=canvas.width,h=canvas.height;
+ const s=scenes[n]||{title:"Studio 8-Bit",description:"Crie uma história." ,background:"campo"};
+ ctx.clearRect(0,0,w,h);
+ background(s.background,w,h);
+
+ const scale=Math.max(1,w/360);
+ let movement=Math.sin(frame/8)*10*scale;
+ const cx=w*.5+movement;
+ const cy=h*.58;
+
+ if(s.background==="gigante"){
+  person(w*.72,cy,3*scale,"#8c3434",true);
+  person(w*.25,cy+35*scale,1.1*scale,"#2563eb");
+ }else if(s.background==="davi"||s.background==="batalha"||s.background==="vitoria"){
+  person(w*.35,cy,1.2*scale,"#2563eb");
+  person(w*.72,cy+5*scale,2.4*scale,"#8c3434",true);
+  ctx.fillStyle="#ddd";
+  ctx.fillRect(w*.4,cy-5*scale,25*scale,3*scale);
+ }else if(s.background==="animais"){
+  for(let i=0;i<4;i++){
+   ctx.fillStyle=i%2?"#a66b35":"#ddd";
+   ctx.fillRect(w*.2+i*w*.15,h*.62,22*scale,17*scale);
+   ctx.fillRect(w*.22+i*w*.15,h*.58,8*scale,10*scale);
+  }
+  person(w*.5,cy,1.3*scale,"#a66b35");
+ }else if(s.background==="arca"){
+  person(w*.5,cy,1.4*scale,"#a66b35");
+ }else if(s.background==="mar"||s.background==="travessia"){
+  person(w*.5,cy,1.4*scale,"#a66b35");
+ }else{
+  person(cx,cy,1.5*scale,"#2563eb");
+  if(s.background==="multidao"){
+   person(w*.2,cy+30*scale,1*scale,"#a66b35");
+   person(w*.8,cy+30*scale,1*scale,"#8c3434");
+  }
+ }
+
+ ctx.textAlign="center";
+ ctx.fillStyle="#facc15";
+ ctx.font="bold "+Math.max(14,scale*18)+"px monospace";
+ ctx.fillText("STUDIO 8-BIT",w/2,h*.12);
+ ctx.fillStyle="white";
+ ctx.font="bold "+Math.max(13,scale*16)+"px monospace";
+ ctx.fillText(s.title.toUpperCase(),w/2,h*.2);
+
+ ctx.fillStyle="#111827";
+ ctx.fillRect(w*.05,h*.82,w*.9,h*.12);
+ ctx.fillStyle="white";
+ ctx.font=Math.max(11,scale*13)+"px monospace";
+ wrapText(s.description,w/2,h*.865,w*.82,Math.max(15,scale*17));
 }
-function copySocial(){
- navigator.clipboard.writeText(document.getElementById("social").value)
- .then(()=>alert("Texto copiado."));
+
+function wrapText(text,x,y,maxWidth,lineHeight){
+ const words=text.split(" ");
+ let line="";
+ let lines=[];
+ for(const word of words){
+  const test=line+word+" ";
+  if(ctx.measureText(test).width>maxWidth&&line){
+   lines.push(line);line=word+" ";
+  }else line=test;
+ }
+ lines.push(line);
+ lines.slice(0,3).forEach((l,i)=>ctx.fillText(l.trim(),x,y+i*lineHeight));
 }
+
+function play(){
+ if(!scenes.length){alert("Crie uma história primeiro.");return}
+ clearInterval(timer);
+ frame=0;currentScene=0;
+ const sceneDuration=200;
+ timer=setInterval(()=>{
+  currentScene=Math.min(scenes.length-1,Math.floor(frame/sceneDuration));
+  draw(currentScene);
+  document.getElementById("sceneInfo").textContent=
+  "Cena "+(currentScene+1)+" de "+scenes.length+": "+scenes[currentScene].title;
+  frame++;
+  if(currentScene===scenes.length-1&&frame>=scenes.length*sceneDuration){
+   clearInterval(timer);
+  }
+ },100);
+}
+
 function record(){
+ if(!scenes.length){alert("Crie uma história primeiro.");return}
  if(!canvas.captureStream||!window.MediaRecorder){
-  alert("O navegador não suporta gravação de vídeo.");return;
+  alert("O navegador não suporta gravação.");return;
  }
  clearInterval(timer);
  chunks=[];
+ frame=0;
+ const seconds=Number(document.getElementById("duration").value);
  const stream=canvas.captureStream(10);
- let mime="video/webm";
+ const mime="video/webm";
  if(!MediaRecorder.isTypeSupported(mime)){
-  alert("Gravação WebM não suportada neste navegador.");return;
+  alert("WebM não suportado neste navegador.");return;
  }
  recorder=new MediaRecorder(stream,{mimeType:mime});
  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
@@ -190,17 +374,49 @@ function record(){
   const blob=new Blob(chunks,{type:mime});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
-  a.href=url;a.download="studio-8bit-video.webm";a.click();
-  URL.revokeObjectURL(url);
-  document.getElementById("status").textContent="Vídeo WebM criado.";
+  a.href=url;
+  a.download="studio-8bit-3-video.webm";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  stream.getTracks().forEach(t=>t.stop());
+  document.getElementById("status").textContent="Vídeo criado e descarregado.";
  };
  recorder.start();
- let count=0;
+ const totalFrames=seconds*10;
  timer=setInterval(()=>{
-  draw(count++);
-  if(count>=100){clearInterval(timer);recorder.stop();stream.getTracks().forEach(t=>t.stop())}
+  const sceneIndex=Math.min(scenes.length-1,
+   Math.floor(frame/Math.max(1,totalFrames/scenes.length)));
+  draw(sceneIndex);
+  frame++;
+  document.getElementById("status").textContent=
+   "A gravar: "+Math.min(seconds,Math.floor(frame/10))+" de "+seconds+" segundos.";
+  if(frame>=totalFrames){
+   clearInterval(timer);
+   recorder.stop();
+  }
  },100);
- document.getElementById("status").textContent="Gravando 10 segundos...";
+}
+
+function speak(){
+ const text=document.getElementById("script").value;
+ if(!text){alert("Crie uma história primeiro.");return}
+ if(!window.speechSynthesis){alert("Voz não disponível.");return}
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang="pt-BR";
+ msg.rate=.9;
+ speechSynthesis.speak(msg);
+}
+
+function copyScript(){
+ navigator.clipboard.writeText(document.getElementById("script").value)
+ .then(()=>alert("Roteiro copiado."))
+ .catch(()=>alert("Não foi possível copiar."));
+}
+function copySocial(){
+ navigator.clipboard.writeText(document.getElementById("social").value)
+ .then(()=>alert("Publicação copiada."))
+ .catch(()=>alert("Não foi possível copiar."));
 }
 resizeCanvas();
 </script>
